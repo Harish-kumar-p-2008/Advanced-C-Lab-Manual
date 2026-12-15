@@ -15,13 +15,36 @@ Else
 6.	Return 0
  
 Program:
+```
+#include <stdio.h>
+struct eligible
+{
+    int age;
+    char n[50];
+};
+int main()
+{
+    struct eligible e;
 
-//type your code here
+    printf("Enter name: ");
+    scanf("%s", e.n);
 
+    printf("Enter age: ");
+    scanf("%d", &e.age);
 
+    if (e.age <= 6)
+        printf("Vaccine Eligibility: No\n");
+    else
+        printf("Vaccine Eligibility: Yes\n");
+
+    printf("Name: %s\n", e.n);
+    printf("Age: %d\n", e.age);
+
+    return 0;
+}
+```
 Output:
-
-//paste your output here
+![alt text](image.png)
 
 
 Result:
@@ -43,19 +66,36 @@ Algorithm:
 7.	Return 0
  
 Program:
+```
+#include <stdio.h>
+struct numbers
+{
+    int a, b;
+};
 
-//type your code here
+struct numbers add(struct numbers n)
+{
+    struct numbers result;
+    result.a = n.a + n.b;
+    return result;
+}
+int main()
+{
+    struct numbers n, result;
 
+    printf("Enter two numbers: ");
+    scanf("%d %d", &n.a, &n.b);
 
+    result = add(n);
 
+    printf("Sum = %d", result.a);
 
+    return 0;
+}
+
+```
 Output:
-
-
-//paste your output here
-
-
-
+![alt text](image-1.png)
 
 Result:
 Thus, the program is verified successfully
@@ -85,23 +125,38 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
+int main()
+{
+    FILE *p;
+    char name[50];
 
-//type your code here
+    printf("Enter file name: ");
+    scanf("%s", name);
 
+    p = fopen(name, "w");
 
+    if (p == NULL)
+    {
+        printf("File cannot be created");
+        return 1;
+    }
 
+    printf("File created successfully\n");
+    printf("File opened successfully\n");
 
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}
+
+```
 Output:
 
-
-//paste your output here
-
-
-
-
-
-
-
+![alt text](image-2.png)
 
 
 
@@ -132,16 +187,50 @@ Use scanf to input the file name into the name array and the number of strings i
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
+int main()
+{
+    FILE *p;
+    char name[50], text[100];
+    int num, i;
 
-//type your code here
+    printf("Enter file name: ");
+    scanf("%s", name);
 
+    printf("Enter number of strings: ");
+    scanf("%d", &num);
 
+    p = fopen(name, "w");
 
+    if (p == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    for (i = 0; i < num; i++)
+    {
+        printf("Enter string %d: ", i + 1);
+        scanf(" %[^\n]", text);
+        fputs(text, p);
+        fputs("\n", p);
+    }
+
+    fclose(p);
+
+    printf("Data added successfully");
+
+    return 0;
+}
+
+```
 
 Output:
 
-
-//paste your output here
+![alt text](image-3.png)
 
 
 
@@ -186,16 +275,57 @@ Algorithm:
 13.End the program by returning 0.
 
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+struct subject
+{
+    char name[50];
+    int marks;
+};
+int main()
+{
+    struct subject *s;
+    int n, i;
 
-//type your code here
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
 
+    s = (struct subject *)malloc(n * sizeof(struct subject));
 
+    if (s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
 
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nStudent Subject Details:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Subject: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+
+```
 
 Output:
 
-
-//paste your output here
+![alt text](image-4.png)
 
 
 
