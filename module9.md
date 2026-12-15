@@ -12,12 +12,51 @@ Algorithm:
 7.	Use the display function to visualize the stack's contents
  
 Program:
+```
+#include <stdio.h>
+#define MAX 100
+int stack[MAX], top = -1;
+void push(int x)
+{
+    if (top == MAX - 1)
+        printf("Stack Overflow\n");
+    else
+        stack[++top] = x;
+}
+void pop()
+{
+    if (top == -1)
+        printf("Stack Underflow\n");
+    else
+        printf("Deleted element: %d\n", stack[top--]);
+}
+void display()
+{
+    int i;
 
-//type your code here
+    if (top == -1)
+        printf("Stack is empty");
+    else
+    {
+        printf("Stack elements:\n");
+        for (i = top; i >= 0; i--)
+            printf("%d\n", stack[i]);
+    }
+}
+int main()
+{
+    push(10);
+    push(20);
+    push(30);
 
+    display();
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+![alt text](image-10.png)
 
 
 
@@ -35,12 +74,41 @@ Algorithm:
 4.	Call the push function as needed.
  
 Program:
+```
+#include <stdio.h>
+#define MAX 100
+float stack[MAX];
+int top = -1;
+void push(float x)
+{
+    if (top == MAX - 1)
+        printf("Stack Overflow\n");
+    else
+    {
+        stack[++top] = x;
+        printf("Element pushed successfully\n");
+    }
+}
+int main()
+{
+    float n;
+    int i;
 
-//type your code here
+    printf("Enter an element: ");
+    scanf("%f", &n);
 
+    push(n);
+
+    printf("Stack elements:\n");
+    for (i = top; i >= 0; i--)
+        printf("%.2f\n", stack[i]);
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+![alt text](image-11.png)
 
 
 
@@ -61,12 +129,50 @@ Algorithm:
 4.	Call the display function and perform other queue operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#define MAX 100
+int queue[MAX], front = -1, rear = -1;
+void enqueue(int x)
+{
+    if (rear == MAX - 1)
+        printf("Queue is full\n");
+    else
+    {
+        if (front == -1)
+            front = 0;
 
-//type your code here
+        queue[++rear] = x;
+    }
+}
+void display()
+{
+    int i;
 
+    if (front == -1)
+        printf("Queue is empty");
+    else
+    {
+        printf("Queue elements:\n");
+
+        for (i = front; i <= rear; i++)
+            printf("%d\n", queue[i]);
+    }
+}
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+![alt text](image-12.png)
 
 
 Result:
@@ -85,12 +191,45 @@ Algorithm:
 4.	Call the enqueue function as needed.
 
 Program:
+```
+#include <stdio.h>
+#define MAX 100
+float queue[MAX];
+int front = -1, rear = -1;
+void enqueue(float x)
+{
+    if (rear == MAX - 1)
+        printf("Queue is Full\n");
+    else
+    {
+        if (front == -1)
+            front = 0;
 
-//type your code here
+        queue[++rear] = x;
+        printf("Element inserted successfully\n");
+    }
+}
+int main()
+{
+    float n;
+    int i;
+
+    printf("Enter an element: ");
+    scanf("%f", &n);
+
+    enqueue(n);
+
+    printf("Queue elements:\n");
+    for (i = front; i <= rear; i++)
+        printf("%.2f\n", queue[i]);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+![alt text](image-13.png)
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -120,13 +259,50 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 Program:
+```
+#include <stdio.h>
+#define MAX 100
+int queue[MAX], front = -1, rear = -1;
+void enqueue(int x)
+{
+    if (rear == MAX - 1)
+        printf("Queue is Full\n");
+    else
+    {
+        if (front == -1)
+            front = 0;
 
-//type your code here
+        queue[++rear] = x;
+    }
+}
+void dequeue()
+{
+    if (front == -1)
+        printf("Queue is Empty\n");
+    else
+    {
+        printf("Deleted element: %d\n", queue[front]);
+        front++;
+
+        if (front > rear)
+            front = rear = -1;
+    }
+}
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    dequeue();
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
-
+![alt text](image-14.png)
 
 Result:
 Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
