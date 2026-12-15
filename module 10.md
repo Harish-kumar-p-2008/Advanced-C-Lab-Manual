@@ -9,12 +9,61 @@ Algorithm:
 4.	Call the search function and perform other linked list operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+struct Node
+{
+    char data;
+    struct Node *next;
+};
 
-//type your code here
+int search(struct Node *head, char key)
+{
+    while (head != NULL)
+    {
+        if (head->data == key)
+            return 1;
+
+        head = head->next;
+    }
+    return 0;
+}
+int main()
+{
+    struct Node *head, *second, *third;
+    char key;
+
+    head = malloc(sizeof(struct Node));
+    second = malloc(sizeof(struct Node));
+    third = malloc(sizeof(struct Node));
+
+    scanf(" %c", &head->data);
+    scanf(" %c", &second->data);
+    scanf(" %c", &third->data);
+
+    head->next = second;
+    second->next = third;
+    third->next = NULL;
+
+    scanf(" %c", &key);
+
+    if (search(head, key))
+        printf("Element found");
+    else
+        printf("Element not found");
+
+    free(head);
+    free(second);
+    free(third);
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+![alt text](image-15.png)
 
 
 
@@ -33,12 +82,64 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+struct Node
+{
+    char data;
+    struct Node *next;
+};
 
-//type your code here
+struct Node *insert(struct Node *head, char ch)
+{
+    struct Node *newnode, *temp;
+
+    newnode = (struct Node *)malloc(sizeof(struct Node));
+    newnode->data = ch;
+    newnode->next = NULL;
+
+    if (head == NULL)
+        head = newnode;
+    else
+    {
+        temp = head;
+
+        while (temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newnode;
+    }
+
+    return head;
+}
+int main()
+{
+    struct Node *head = NULL;
+    char ch;
+    int n, i;
+
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf(" %c", &ch);
+        head = insert(head, ch);
+    }
+
+    while (head != NULL)
+    {
+        printf("%c ", head->data);
+        head = head->next;
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+![alt text](image-16.png)
 
  
 Result:
@@ -57,12 +158,62 @@ Algorithm:
 4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct Node
+{
+    int data;
+    struct Node *prev;
+    struct Node *next;
+};
+
+int main()
+{
+    struct Node *head = NULL, *temp, *newnode;
+    int n, i;
+
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        newnode = (struct Node *)malloc(sizeof(struct Node));
+
+        scanf("%d", &newnode->data);
+
+        newnode->prev = NULL;
+        newnode->next = NULL;
+
+        if (head == NULL)
+            head = newnode;
+        else
+        {
+            temp = head;
+
+            while (temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newnode;
+            newnode->prev = temp;
+        }
+    }
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+![alt text](image-17.png)
 
 
 Result:
@@ -82,12 +233,60 @@ Algorithm:
 5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+struct Node
+{
+    int data;
+    struct Node *prev;
+    struct Node *next;
+};
+int main()
+{
+    struct Node *head = NULL, *temp, *newnode;
+    int n, i, value;
 
-//type your code here
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &value);
+
+        newnode = (struct Node *)malloc(sizeof(struct Node));
+        newnode->data = value;
+        newnode->prev = NULL;
+        newnode->next = NULL;
+
+        if (head == NULL)
+            head = newnode;
+        else
+        {
+            temp = head;
+
+            while (temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newnode;
+            newnode->prev = temp;
+        }
+    }
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+![alt text](image-18.png)
 
 
 Result:
@@ -124,12 +323,95 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+struct Node *deleteNode(struct Node *head, int key)
+{
+    struct Node *temp, *prev;
 
-//type your code here
+    if (head == NULL)
+    {
+        printf("List is empty");
+        return head;
+    }
+
+    if (head->data == key)
+    {
+        temp = head;
+        head = head->next;
+        free(temp);
+        return head;
+    }
+
+    prev = head;
+    temp = head->next;
+
+    while (temp != NULL && temp->data != key)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if (temp == NULL)
+        printf("Element not found\n");
+    else
+    {
+        prev->next = temp->next;
+        free(temp);
+    }
+
+    return head;
+}
+int main()
+{
+    struct Node *head = NULL, *temp, *newnode;
+    int n, i, key;
+
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        newnode = (struct Node *)malloc(sizeof(struct Node));
+        scanf("%d", &newnode->data);
+        newnode->next = NULL;
+
+        if (head == NULL)
+            head = newnode;
+        else
+        {
+            temp = head;
+            while (temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newnode;
+        }
+    }
+
+    scanf("%d", &key);
+
+    head = deleteNode(head, key);
+
+    temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+![alt text](image-19.png)
 
 
 
